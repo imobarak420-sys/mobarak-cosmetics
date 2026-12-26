@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>কসমেটিকস শপ | Cosmetics Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7fa; --surface:#ffffff; --surface2:#ffeef4; --ink:#3d1630; --muted:#8a5a74;
+  --rose:#d6336c; --rose-dark:#a61e4d; --gold:#c9973f; --line:#f3d3df;
+  --green:#128c4a; --shadow:0 10px 30px rgba(166,30,77,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#1d0f18;--surface:#2a1622;--surface2:#381c2d;--ink:#fbe9f1;--muted:#d3a3ba;--rose:#f06595;--rose-dark:#f783ac;--gold:#e3b96a;--line:#4d2740;--shadow:0 10px 30px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hind Siliguri",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* header */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.logo-mark{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#f783ac);display:grid;place-items:center;font-size:22px;color:#fff;flex:none}
+.logo b{font-size:19px;line-height:1.1;display:block}
+.logo small{color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:44px;padding:0 16px;font-weight:600}
+.icon-btn:hover{border-color:var(--rose)}
+.cart-count{position:absolute;top:-7px;right:2px;background:var(--rose);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+.wa-btn{background:#25d366;color:#07351a;border:none;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:560px){.wa-btn span{display:none}.wa-btn{padding:0 13px}.logo-mark{width:38px;height:38px;font-size:19px}.logo b{font-size:16px;white-space:nowrap}.logo small{display:none}.icon-btn{padding:0 11px;font-size:14px}.topbar-in{gap:8px}.top-actions{gap:6px}}
+/* hero */
+.hero{background:radial-gradient(600px 300px at 85% -10%,#ffc2d6 0,transparent 60%),linear-gradient(135deg,var(--surface2),var(--bg));border-bottom:1px solid var(--line);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-top:38px;padding-bottom:34px}
+.eyebrow{color:var(--rose);font-weight:700;letter-spacing:.06em}
+.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.12;margin:8px 0 10px}
+.hero h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);font-weight:600}
+.hero p{color:var(--muted);font-size:17px;margin:0 0 20px;max-width:34em}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:none;border-radius:999px;min-height:48px;padding:0 24px;font-weight:700;background:var(--rose);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:var(--rose-dark)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.hero-art{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-art div{background:var(--surface);border:1px solid var(--line);border-radius:22px;min-height:118px;display:grid;place-items:center;font-size:52px;box-shadow:var(--shadow)}
+.hero-art div:nth-child(2){transform:translateY(16px)}
+.hero-art div:nth-child(3){transform:translateY(-6px)}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr;padding-top:28px;padding-bottom:28px}.hero-art div{min-height:92px;font-size:42px}}
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0 4px}
+.trust div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;font-weight:600;font-size:14px}
+.trust small{display:block;color:var(--muted);font-weight:400}
+@media(max-width:760px){.trust{grid-template-columns:1fr 1fr}}
+/* sections */
+section{padding:30px 0 6px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{margin:0;font-size:clamp(24px,4vw,34px)}
+.sec-head p{margin:4px 0 0;color:var(--muted)}
+.search{flex:1;min-width:220px;max-width:360px}
+.search input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:0 18px;background:var(--surface)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+.chip.active{background:var(--rose);border-color:var(--rose);color:#fff}
+/* products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow)}
+.thumb{position:relative;min-height:150px;display:grid;place-items:center;font-size:72px}
+@media(max-width:640px){.thumb{min-height:118px;font-size:56px}}
+.off{position:absolute;top:10px;left:10px;background:var(--rose);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.new-badge{position:absolute;top:10px;right:10px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cat-label{color:var(--rose);font-size:12px;font-weight:700}
+.card h3{margin:0;font-size:16px;line-height:1.35}
+.card .en{color:var(--muted);font-size:13px}
+.price{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:20px;color:var(--rose-dark)}
+.price s{color:var(--muted)}
+.add{margin-top:10px;width:100%;min-height:46px;border:none;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+.add:hover{background:var(--rose);color:#fff}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+/* info */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.info-grid{grid-template-columns:1fr}}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.info h3{margin:0 0 8px}
+.info p,.info li{color:var(--muted)}
+.info ul{margin:0;padding-left:18px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 90px;color:var(--muted);text-align:center}
+footer b{color:var(--ink)}
+/* drawer / modal */
+.overlay{position:fixed;inset:0;background:rgba(40,5,25,.55);z-index:60;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--surface);z-index:61;display:none;flex-direction:column}
+.drawer.open{display:flex;animation:slidein .25s ease}
+@keyframes slidein{from{transform:translateX(60px);opacity:.4}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:21px}
+.close{border:1px solid var(--line);background:var(--bg);width:44px;height:44px;border-radius:50%;font-size:18px}
+.drawer-body{overflow-y:auto;padding:16px 18px;flex:1}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 18px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cart-item .emo{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:30px;flex:none}
+.cart-item h4{margin:0;font-size:15px;line-height:1.3}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.qty b{min-width:26px;text-align:center}
+.remove{margin-left:auto;border:none;background:none;color:var(--rose);font-weight:600;min-height:36px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0;color:var(--muted)}
+.totals .grand{color:var(--ink);font-weight:700;font-size:19px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.full{width:100%}
+/* forms */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+.field textarea{min-height:76px;resize:vertical}
+.pay{display:grid;gap:10px;margin-bottom:14px}
+.pay label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:var(--bg);min-height:52px}
+.pay label:has(input:checked){border-color:var(--rose);background:var(--surface2)}
+.pay input{width:20px;height:20px;accent-color:var(--rose)}
+.pay small{display:block;color:var(--muted)}
+.send-box{border:1px dashed var(--rose);background:var(--surface2);border-radius:14px;padding:14px;margin-bottom:14px}
+.send-box .num{font-size:22px;font-weight:700;letter-spacing:.04em}
+.copy-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;margin-left:8px}
+.err{color:#c92a2a;font-weight:600;display:none;margin:0 0 12px}
+.success{text-align:center;padding:10px 0}
+.success .big{font-size:56px}
+.invoice{background:var(--surface2);border:1px dashed var(--rose);border-radius:14px;padding:14px;margin:14px 0}
+.invoice b{font-size:22px;letter-spacing:.03em}
+.status-steps{text-align:left;margin:16px auto;max-width:300px}
+.status-steps li{margin:8px 0;color:var(--muted)}
+.status-steps li.done{color:var(--green);font-weight:700}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:80;transition:transform .25s ease;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark">💄</span>
+      <span><b>কসমেটিকস শপ</b><small>Cosmetics Shop</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="trackOpen" type="button">📦 <span>ট্র্যাকিং</span></button>
+      <button class="icon-btn" id="cartOpen" type="button">🛍️ কার্ট<span class="cart-count" id="cartCount">0</span></button>
+      <a class="wa-btn" href="https://wa.me/966572403022" target="_blank" rel="noopener">💬 <span>WhatsApp</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">✨ আসল পণ্য • সারা দেশে হোম ডেলিভারি</div>
+        <h1>সৌন্দর্যের যত্নে<br><em>Glow with confidence</em></h1>
+        <p>স্কিন কেয়ার, মেকআপ, চুলের যত্ন আর পারফিউম — সব এক জায়গায়। অর্ডার করুন ঘরে বসে, টাকা দিন ক্যাশ অন ডেলিভারি, বিকাশ বা নগদে।</p>
+        <div class="hero-cta">
+          <a class="btn" href="#products">🛍️ কেনাকাটা শুরু করুন</a>
+          <a class="btn ghost" href="#how">কীভাবে অর্ডার করবেন?</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div>🧴</div><div>💄</div><div>🌸</div><div>💅</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="trust">
+      <div>🚚 সারা দেশে ডেলিভারি<small>Home delivery all over BD</small></div>
+      <div>💵 ক্যাশ অন ডেলিভারি<small>Pay when you receive</small></div>
+      <div>📱 বিকাশ / নগদ<small>Send Money payment</small></div>
+      <div>✅ আসল পণ্যের গ্যারান্টি<small>100% original products</small></div>
+    </div>
+
+    <section id="products">
+      <div class="sec-head">
+        <div>
+          <h2>আমাদের পণ্য <span style="color:var(--muted);font-size:.6em">/ Our Products</span></h2>
+          <p>পছন্দের পণ্য কার্টে যোগ করে অর্ডার করুন</p>
+        </div>
+        <div class="search"><input id="search" type="search" placeholder="🔍 পণ্য খুঁজুন… যেমন: লিপস্টিক, সিরাম" aria-label="পণ্য খুঁজুন"></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head"><div><h2>কীভাবে অর্ডার করবেন?</h2><p>How to order — মাত্র ৩ ধাপে</p></div></div>
+      <div class="info-grid">
+        <div class="info"><h3>ধাপ ১ — পণ্য বেছে নিন</h3><p>পছন্দের পণ্যে “কার্টে যোগ করুন” চাপুন, তারপর কার্ট থেকে চেকআউটে যান।</p></div>
+        <div class="info"><h3>ধাপ ২ — তথ্য ও পেমেন্ট</h3><p>নাম, মোবাইল নম্বর ও ঠিকানা দিন। পেমেন্ট বেছে নিন — ক্যাশ অন ডেলিভারি, বিকাশ সেন্ড মানি অথবা নগদ সেন্ড মানি।</p></div>
+        <div class="info"><h3>ধাপ ৩ — WhatsApp-এ অর্ডার</h3><p>অর্ডার বাটনে চাপ দিলে ইনভয়েস নম্বরসহ পুরো অর্ডার আমাদের WhatsApp-এ যাবে। ইনভয়েস নম্বর দিয়ে পরে অর্ডার ট্র্যাকও করতে পারবেন।</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div><h2>পেমেন্ট ও ডেলিভারি</h2><p>Payment &amp; delivery info</p></div></div>
+      <div class="info-grid">
+        <div class="info"><h3>💵 ক্যাশ অন ডেলিভারি</h3><p>পণ্য হাতে পেয়ে ডেলিভারি ম্যানকে টাকা দিন। কোনো অগ্রিম লাগবে না।</p></div>
+        <div class="info"><h3>📱 বিকাশ / নগদ সেন্ড মানি</h3><p>চেকআউটে নম্বর দেখানো হবে। সেন্ড মানি করে TrxID (লেনদেন নম্বর) বসিয়ে অর্ডার করুন।</p></div>
+        <div class="info"><h3>🚚 ডেলিভারি চার্জ</h3><ul><li>ঢাকার ভিতরে: ৳৬০</li><li>ঢাকার বাইরে: ৳১২০</li><li>সাধারণত ২–৪ কর্মদিবসে ডেলিভারি</li></ul></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>কসমেটিকস শপ</b> — Cosmetics Shop<br>
+    অর্ডার ও যেকোনো তথ্যের জন্য WhatsApp করুন:
+    <a href="https://wa.me/966572403022" target="_blank" rel="noopener" style="color:var(--rose);font-weight:700">+966 57 240 3022</a>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Cart / Checkout drawer -->
+<aside class="drawer" id="drawer" aria-label="কার্ট ও চেকআউট">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">🛍️ আপনার কার্ট</h2>
+    <button class="close" id="drawerClose" type="button" aria-label="বন্ধ করুন">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var WA_NUMBER = "966572403022";
+var PAY_NUMBER = "01XXXXXXXXX";
+
+var CATEGORIES = [
+  {id:"all", bn:"সব পণ্য", en:"All"},
+  {id:"skin", bn:"স্কিন কেয়ার", en:"Skin Care"},
+  {id:"makeup", bn:"মেকআপ", en:"Makeup"},
+  {id:"hair", bn:"চুলের যত্ন", en:"Hair Care"},
+  {id:"perfume", bn:"পারফিউম", en:"Perfume"},
+  {id:"new", bn:"নতুন এসেছে", en:"New Arrivals"}
+];
+var CAT_BN = {skin:"স্কিন কেয়ার",makeup:"মেকআপ",hair:"চুলের যত্ন",perfume:"পারফিউম"};
+
+var PRODUCTS = [
+  {id:1, bn:"ভিটামিন সি ফেস সিরাম ৩০মিলি", en:"Vitamin C Face Serum 30ml", cat:"skin", price:850, old:1200, emoji:"🧴", bg:"#fff1d6", isNew:true},
+  {id:2, bn:"হায়ালুরোনিক অ্যাসিড ময়েশ্চারাইজার", en:"Hyaluronic Acid Moisturizer", cat:"skin", price:690, old:950, emoji:"💧", bg:"#e3f2fd"},
+  {id:3, bn:"সানস্ক্রিন SPF 50+ (৫০মিলি)", en:"Sunscreen SPF 50+ 50ml", cat:"skin", price:550, old:750, emoji:"☀️", bg:"#fff8e1", isNew:true},
+  {id:4, bn:"ফেস ওয়াশ — অয়েলি স্কিন", en:"Face Wash for Oily Skin", cat:"skin", price:320, old:450, emoji:"🫧", bg:"#e0f7fa"},
+  {id:5, bn:"ম্যাট লিপস্টিক — রোজ রেড", en:"Matte Lipstick — Rose Red", cat:"makeup", price:420, old:650, emoji:"💄", bg:"#ffe3ec"},
+  {id:6, bn:"লিকুইড ফাউন্ডেশন", en:"Liquid Foundation", cat:"makeup", price:780, old:1100, emoji:"✨", bg:"#fdebd3"},
+  {id:7, bn:"ওয়াটারপ্রুফ মাসকারা", en:"Waterproof Mascara", cat:"makeup", price:350, old:500, emoji:"👁️", bg:"#ede7f6"},
+  {id:8, bn:"আইশ্যাডো প্যালেট ১২ রঙ", en:"Eyeshadow Palette 12 Shades", cat:"makeup", price:950, old:1400, emoji:"🎨", bg:"#fce4ec", isNew:true},
+  {id:9, bn:"নেইল পলিশ সেট (৬টি)", en:"Nail Polish Set of 6", cat:"makeup", price:480, old:720, emoji:"💅", bg:"#ffe0f0"},
+  {id:10, bn:"আর্গান অয়েল হেয়ার সিরাম", en:"Argan Oil Hair Serum", cat:"hair", price:620, old:900, emoji:"🌰", bg:"#fff3e0"},
+  {id:11, bn:"কেরাটিন শ্যাম্পু ৪০০মিলি", en:"Keratin Shampoo 400ml", cat:"hair", price:540, old:780, emoji:"🧖‍♀️", bg:"#e8f5e9"},
+  {id:12, bn:"হেয়ার মাস্ক — ড্যামেজ রিপেয়ার", en:"Hair Mask Damage Repair", cat:"hair", price:590, old:850, emoji:"💆‍♀️", bg:"#f1f8e9", isNew:true},
+  {id:13, bn:"নারকেল তেল — খাঁটি (৫০০মিলি)", en:"Pure Coconut Oil 500ml", cat:"hair", price:380, old:520, emoji:"🥥", bg:"#efebe9"},
+  {id:14, bn:"ফ্লোরাল পারফিউম ১০০মিলি", en:"Floral Perfume 100ml", cat:"perfume", price:1450, old:2100, emoji:"🌸", bg:"#ffe3ec", isNew:true},
+  {id:15, bn:"আতর — মাস্ক তাহারা ১২মিলি", en:"Attar Musk Tahara 12ml", cat:"perfume", price:450, old:650, emoji:"🕌", bg:"#e8f5e9"},
+  {id:16, bn:"বডি স্প্রে — ফ্রেশ ব্লুম", en:"Body Spray Fresh Bloom", cat:"perfume", price:390, old:560, emoji:"🌺", bg:"#fff0f6"}
+];
+
+var cart = {};           // id -> qty (this session only)
+var orders = {};         // invoice -> {mobile, total, payment, items}
+var activeCat = "all";
+var view = "cart";       // cart | checkout | success | track
+
+function taka(n){ return "৳" + n.toLocaleString("en-IN"); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+var toastTimer;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+/* ---------- product grid ---------- */
+function renderChips(){
+  $("chips").innerHTML = CATEGORIES.map(function(c){
+    return '<button type="button" class="chip'+(c.id===activeCat?" active":"")+'" data-cat="'+c.id+'">'+c.bn+' <small>'+c.en+'</small></button>';
+  }).join("");
+  Array.prototype.forEach.call($("chips").children, function(btn){
+    btn.onclick = function(){ activeCat = btn.getAttribute("data-cat"); renderChips(); renderGrid(); };
+  });
+}
+function renderGrid(){
+  var q = $("search").value.trim().toLowerCase();
+  var list = PRODUCTS.filter(function(p){
+    var catOk = activeCat==="all" || (activeCat==="new" ? p.isNew : p.cat===activeCat);
+    var qOk = !q || p.bn.toLowerCase().indexOf(q)>-1 || p.en.toLowerCase().indexOf(q)>-1;
+    return catOk && qOk;
+  });
+  if(!list.length){ $("grid").innerHTML = '<div class="empty">😔 এই নামে কোনো পণ্য পাওয়া যায়নি।<br>No products found.</div>'; return; }
+  $("grid").innerHTML = list.map(function(p){
+    var off = Math.round((1 - p.price/p.old)*100);
+    return '<article class="card">'
+      + '<div class="thumb" style="background:'+p.bg+'"><span aria-hidden="true">'+p.emoji+'</span>'
+      + '<span class="off">-'+off+'%</span>' + (p.isNew?'<span class="new-badge">নতুন</span>':'') + '</div>'
+      + '<div class="card-body"><span class="cat-label">'+CAT_BN[p.cat]+'</span>'
+      + '<h3>'+p.bn+'</h3><div class="en">'+p.en+'</div>'
+      + '<div class="price"><b>'+taka(p.price)+'</b><s>'+taka(p.old)+'</s></div>'
+      + '<button type="button" class="add" data-add="'+p.id+'">🛍️ কার্টে যোগ করুন</button>'
+      + '</div></article>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-add]"), function(btn){
+    btn.onclick = function(){
+      var id = btn.getAttribute("data-add");
+      cart[id] = (cart[id]||0) + 1;
+      updateCartCount();
+      var p = PRODUCTS.filter(function(x){return x.id==id;})[0];
+      toast("✅ কার্টে যোগ হয়েছে: " + p.bn);
+    };
+  });
+}
+$("search").addEventListener("input", renderGrid);
+
+/* ---------- cart ---------- */
+function cartItems(){
+  return Object.keys(cart).map(function(id){
+    var p = PRODUCTS.filter(function(x){return x.id==id;})[0];
+    return {p:p, qty:cart[id]};
+  }).filter(function(i){ return i.p && i.qty>0; });
+}
+function subtotal(){ return cartItems().reduce(function(s,i){ return s + i.p.price*i.qty; },0); }
+function updateCartCount(){
+  var n = cartItems().reduce(function(s,i){return s+i.qty;},0);
+  $("cartCount").textContent = n;
+}
+
+function openDrawer(which){
+  $("toast").classList.remove("show");
+  view = which;
+  $("overlay").classList.add("open");
+  $("drawer").classList.add("open");
+  renderDrawer();
+}
+function closeDrawer(){
+  $("overlay").classList.remove("open");
+  $("drawer").classList.remove("open");
+}
+$("cartOpen").onclick = function(){ openDrawer("cart"); };
+$("trackOpen").onclick = function(){ openDrawer("track"); };
+$("drawerClose").onclick = closeDrawer;
+$("overlay").onclick = closeDrawer;
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrawer(); });
+
+function totalsHtml(delivery){
+  var sub = subtotal(), total = sub + delivery;
+  return '<div class="totals">'
+    + '<div><span>সাবটোটাল (Subtotal)</span><span>'+taka(sub)+'</span></div>'
+    + '<div><span>ডেলিভারি চার্জ (Delivery)</span><span>'+(delivery? taka(delivery) : "চেকআউটে নির্ধারিত হবে")+'</span></div>'
+    + '<div class="grand"><span>সর্বমোট (Total)</span><span>'+taka(total)+'</span></div></div>';
+}
+
+function renderDrawer(){
+  var body = $("drawerBody"), foot = $("drawerFoot"), title = $("drawerTitle");
+  if(view==="cart"){
+    title.textContent = "🛍️ আপনার কার্ট";
+    var items = cartItems();
+    if(!items.length){
+      body.innerHTML = '<div class="empty" style="padding:60px 0">🛒<br><br>কার্ট খালি আছে।<br>পছন্দের পণ্য যোগ করুন।</div>';
+      foot.innerHTML = '<button class="btn full" type="button" onclick="closeDrawer()">কেনাকাটা করুন</button>';
+      return;
+    }
+    body.innerHTML = items.map(function(i){
+      return '<div class="cart-item"><div class="emo" style="background:'+i.p.bg+'">'+i.p.emoji+'</div>'
+        + '<div><h4>'+i.p.bn+'</h4><div style="color:var(--muted)">'+taka(i.p.price)+' × '+i.qty+' = <b style="color:var(--ink)">'+taka(i.p.price*i.qty)+'</b></div>'
+        + '<span class="qty"><button type="button" data-dec="'+i.p.id+'" aria-label="কমান">−</button><b>'+i.qty+'</b><button type="button" data-inc="'+i.p.id+'" aria-label="বাড়ান">+</button></span></div>'
+        + '<button type="button" class="remove" data-del="'+i.p.id+'">মুছুন</button></div>';
+    }).join("");
+    foot.innerHTML = totalsHtml(0)
+      + '<button class="btn full" type="button" id="goCheckout" style="margin-top:12px">চেকআউট করুন →</button>';
+    bindQty();
+    $("goCheckout").onclick = function(){ view="checkout"; renderDrawer(); $("drawerBody").scrollTop=0; };
+  }
+  else if(view==="checkout"){
+    title.textContent = "📝 চেকআউট / Checkout";
+    if(!cartItems().length){ view="cart"; renderDrawer(); return; }
+    body.innerHTML =
+      '<p class="err" id="formErr"></p>'
+      + '<div class="field"><label for="fName">আপনার নাম *</label><input id="fName" autocomplete="name" placeholder="যেমন: ফাতেমা আক্তার"></div>'
+      + '<div class="field"><label for="fMobile">মোবাইল নম্বর *</label><input id="fMobile" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></div>'
+      + '<div class="field"><label for="fAddress">সম্পূর্ণ ঠিকানা *</label><textarea id="fAddress" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea></div>'
+      + '<div class="field"><label for="fArea">ডেলিভারি এলাকা *</label><select id="fArea">'
+      + '<option value="60">ঢাকার ভিতরে — ডেলিভারি চার্জ ৳৬০</option>'
+      + '<option value="120">ঢাকার বাইরে — ডেলিভারি চার্জ ৳১২০</option></select></div>'
+      + '<div class="field"><label>পেমেন্ট পদ্ধতি * <small style="color:var(--muted)">Payment method</small></label>'
+      + '<div class="pay">'
+      + '<label><input type="radio" name="pay" value="cod" checked><span>💵 ক্যাশ অন ডেলিভারি<small>পণ্য হাতে পেয়ে টাকা দিন</small></span></label>'
+      + '<label><input type="radio" name="pay" value="bkash"><span>📱 বিকাশ সেন্ড মানি<small>bKash Send Money</small></span></label>'
+      + '<label><input type="radio" name="pay" value="nagad"><span>📱 নগদ সেন্ড মানি<small>Nagad Send Money</small></span></label>'
+      + '</div></div>'
+      + '<div id="sendBox"></div>'
+      + '<button type="button" class="chip" id="backCart">← কার্টে ফিরুন</button>';
+    foot.innerHTML = '<div id="footTotals"></div>'
+      + '<button class="btn full" type="button" id="placeOrder" style="margin-top:12px;background:#25d366;color:#07351a">💬 WhatsApp-এ অর্ডার করুন</button>'
+      + '<p style="text-align:center;color:var(--muted);margin:10px 0 0;font-size:13px">অর্ডার বাটনে চাপ দিলে ইনভয়েস নম্বরসহ অর্ডারটি WhatsApp-এ যাবে</p>';
+    function refreshFoot(){ $("footTotals").innerHTML = totalsHtml(parseInt($("fArea").value,10)); }
+    function refreshPay(){
+      var v = document.querySelector('input[name="pay"]:checked').value;
+      if(v==="cod"){ $("sendBox").innerHTML = ""; return; }
+      var name = v==="bkash" ? "বিকাশ (bKash)" : "নগদ (Nagad)";
+      $("sendBox").innerHTML = '<div class="send-box">'
+        + '<div>'+name+' সেন্ড মানি নম্বর:</div>'
+        + '<span class="num">'+PAY_NUMBER+'</span><button type="button" class="copy-btn" id="copyNum">কপি করুন</button>'
+        + '<p style="margin:8px 0;color:var(--muted)">এই নম্বরে সর্বমোট টাকা সেন্ড মানি করে, নিচে TrxID (লেনদেন নম্বর) বসান।</p>'
+        + '<div class="field" style="margin:0"><label for="fTrx">TrxID *</label><input id="fTrx" placeholder="যেমন: 9HX7K2LMNP" autocomplete="off"></div></div>';
+      $("copyNum").onclick = function(){
+        if(navigator.clipboard) navigator.clipboard.writeText(PAY_NUMBER);
+        toast("📋 নম্বর কপি হয়েছে: " + PAY_NUMBER);
+      };
+    }
+    $("fArea").onchange = refreshFoot;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="pay"]'), function(r){ r.onchange = refreshPay; });
+    $("backCart").onclick = function(){ view="cart"; renderDrawer(); };
+    $("placeOrder").onclick = placeOrder;
+    refreshFoot(); refreshPay();
+  }
+  else if(view==="track"){
+    title.textContent = "📦 অর্ডার ট্র্যাকিং";
+    body.innerHTML =
+      '<p style="color:var(--muted);margin-top:0">অর্ডারের সময় পাওয়া ইনভয়েস নম্বর ও আপনার মোবাইল নম্বর দিন।</p>'
+      + '<p class="err" id="trackErr"></p>'
+      + '<div class="field"><label for="tInvoice">ইনভয়েস নম্বর *</label><input id="tInvoice" placeholder="যেমন: CS-20261226-1234" autocomplete="off"></div>'
+      + '<div class="field"><label for="tMobile">মোবাইল নম্বর *</label><input id="tMobile" inputmode="tel" placeholder="01XXXXXXXXX"></div>'
+      + '<div id="trackResult"></div>';
+    foot.innerHTML = '<button class="btn full" type="button" id="doTrack">ট্র্যাক করুন</button>'
+      + '<p style="text-align:center;color:var(--muted);margin:10px 0 0;font-size:13px">খুঁজে না পেলে WhatsApp-এ ইনভয়েস নম্বর পাঠান</p>';
+    $("doTrack").onclick = doTrack;
+  }
+}
+function bindQty(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-inc]"), function(b){
+    b.onclick = function(){ cart[b.getAttribute("data-inc")]++; updateCartCount(); renderDrawer(); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-dec]"), function(b){
+    b.onclick = function(){
+      var id = b.getAttribute("data-dec");
+      cart[id]--; if(cart[id]<=0) delete cart[id];
+      updateCartCount(); renderDrawer();
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function(b){
+    b.onclick = function(){ delete cart[b.getAttribute("data-del")]; updateCartCount(); renderDrawer(); };
+  });
+}
+
+function makeInvoice(){
+  var d = new Date();
+  var ymd = d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  return "CS-" + ymd + "-" + Math.floor(1000 + Math.random()*9000);
+}
+
+function placeOrder(){
+  var name = $("fName").value.trim();
+  var mobile = $("fMobile").value.trim().replace(/[\s-]/g,"");
+  var address = $("fAddress").value.trim();
+  var areaVal = parseInt($("fArea").value,10);
+  var areaName = areaVal===60 ? "ঢাকার ভিতরে" : "ঢাকার বাইরে";
+  var pay = document.querySelector('input[name="pay"]:checked').value;
+  var err = $("formErr");
+  function fail(msg){ err.textContent = "⚠️ " + msg; err.style.display="block"; $("drawerBody").scrollTop=0; }
+  if(!name) return fail("আপনার নাম লিখুন।");
+  if(!/^01[3-9]\d{8}$/.test(mobile)) return fail("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।");
+  if(!address) return fail("সম্পূর্ণ ঠিকানা লিখুন।");
+  var trx = "";
+  if(pay!=="cod"){
+    trx = ($("fTrx") ? $("fTrx").value.trim() : "");
+    if(!trx) return fail("সেন্ড মানি করে TrxID (লেনদেন নম্বর) বসান।");
+  }
+  err.style.display = "none";
+
+  var items = cartItems();
+  var sub = subtotal(), total = sub + areaVal;
+  var invoice = makeInvoice();
+  var payName = pay==="cod" ? "ক্যাশ অন ডেলিভারি" : (pay==="bkash" ? "বিকাশ সেন্ড মানি" : "নগদ সেন্ড মানি");
+
+  orders[invoice] = {mobile:mobile, total:total, payment:payName, name:name,
+    items:items.map(function(i){ return i.p.bn+" × "+i.qty; })};
+
+  var lines = [];
+  lines.push("🛍️ নতুন অর্ডার — কসমেটিকস শপ");
+  lines.push("🧾 ইনভয়েস নম্বর: " + invoice);
+  lines.push("------------------------");
+  items.forEach(function(i,idx){
+    lines.push((idx+1)+". "+i.p.bn+" × "+i.qty+" = "+taka(i.p.price*i.qty));
+  });
+  lines.push("------------------------");
+  lines.push("সাবটোটাল: " + taka(sub));
+  lines.push("ডেলিভারি চার্জ ("+areaName+"): " + taka(areaVal));
+  lines.push("সর্বমোট: " + taka(total));
+  lines.push("------------------------");
+  lines.push("👤 নাম: " + name);
+  lines.push("📱 মোবাইল: " + mobile);
+  lines.push("🏠 ঠিকানা: " + address);
+  lines.push("💳 পেমেন্ট: " + payName);
+  if(trx) lines.push("🔖 TrxID: " + trx);
+
+  var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+
+  cart = {}; updateCartCount();
+  view = "success";
+  $("drawerTitle").textContent = "✅ অর্ডার সম্পন্ন";
+  $("drawerBody").innerHTML = '<div class="success"><div class="big">🎉</div>'
+    + '<h3 style="margin:6px 0">ধন্যবাদ, '+esc(name)+'!</h3>'
+    + '<p style="color:var(--muted)">আপনার অর্ডার WhatsApp-এ পাঠানো হয়েছে।<br>ইনভয়েস নম্বরটি সংরক্ষণ করুন — ট্র্যাকিংয়ে লাগবে।</p>'
+    + '<div class="invoice">ইনভয়েস নম্বর<br><b>'+invoice+'</b><br><span style="color:var(--muted)">সর্বমোট: '+taka(total)+' • '+payName+'</span></div>'
+    + '<ol class="status-steps"><li class="done">✅ অর্ডার গৃহীত হয়েছে</li><li>📦 প্যাকিং চলছে</li><li>🚚 ডেলিভারির পথে</li><li>🏠 ডেলিভারি সম্পন্ন</li></ol></div>';
+  $("drawerFoot").innerHTML = '<button class="btn full" type="button" onclick="closeDrawer()">আরও কেনাকাটা করুন</button>';
+}
+
+function doTrack(){
+  var inv = $("tInvoice").value.trim().toUpperCase();
+  var mob = $("tMobile").value.trim().replace(/[\s-]/g,"");
+  var err = $("trackErr"), res = $("trackResult");
+  res.innerHTML = "";
+  if(!inv || !mob){ err.textContent = "⚠️ ইনভয়েস নম্বর ও মোবাইল নম্বর দুটোই দিন।"; err.style.display="block"; return; }
+  var o = orders[inv];
+  if(!o || o.mobile !== mob){
+    err.textContent = "😔 এই ইনভয়েস ও মোবাইল নম্বরে কোনো অর্ডার পাওয়া যায়নি। নম্বর দুটি মিলিয়ে আবার চেষ্টা করুন, অথবা WhatsApp-এ ইনভয়েস নম্বরটি পাঠান।";
+    err.style.display = "block"; return;
+  }
+  err.style.display = "none";
+  res.innerHTML = '<div class="invoice" style="text-align:left">ইনভয়েস: <b style="font-size:18px">'+esc(inv)+'</b><br>'
+    + '<span style="color:var(--muted)">'+o.items.map(esc).join("<br>")+'</span><br>'
+    + 'সর্বমোট: <b style="font-size:16px">'+taka(o.total)+'</b> • '+esc(o.payment)+'</div>'
+    + '<ol class="status-steps"><li class="done">✅ অর্ডার গৃহীত হয়েছে</li><li>📦 প্যাকিং চলছে</li><li>🚚 ডেলিভারির পথে</li><li>🏠 ডেলিভারি সম্পন্ন</li></ol>';
+}
+
+renderChips();
+renderGrid();
+updateCartCount();
+</script>
+</body>
+</html>
